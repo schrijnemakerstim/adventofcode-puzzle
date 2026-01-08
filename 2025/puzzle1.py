@@ -3,7 +3,7 @@ def normalize_position(pos):
         pos += 100
         return pos
     elif pos >= 100:
-        pos = pos % 100
+        pos -= 100
         return pos
     else:
         return pos
@@ -16,21 +16,23 @@ def main():
         lines = file.readlines()
         for line in lines:
             if (line[0] == "R"):
-                print("Moving to the right")
                 position += int(line[1:])
                 while (position >= 100 or position < 0) :
                     position = normalize_position(position)
+                    if (position != 0):
+                        i += 1
                 if (position == 0):
                     i += 1
 
             else:
-                print("Moving to the left")
                 position -= int(line[1:])
                 while (position >= 100 or position < 0):
                     position = normalize_position(position)
+                    if (position != 0):
+                        i += 1
                 if (position == 0):
                     i += 1
-    print(f"The number of times we landed on position 0 is: {i}")
+    print(f"The number of times we landed or passed position 0 is: {i}")
 
     
 main()
